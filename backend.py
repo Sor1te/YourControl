@@ -183,11 +183,14 @@ def get_hosts() -> list:
     return res
 
 def is_unique(url: str):
-    target = Path(get_system_hosts_path())
-    if target.exists():
-        shutil.copy2(target, target.with_suffix(".bak"))
-    for i in target.read_text(encoding="ascii").split():
-        if i == url:
-            return False
-    return True
+    if is_admin():
+        target = Path(get_system_hosts_path())
+        if target.exists():
+            shutil.copy2(target, target.with_suffix(".bak"))
+        for i in target.read_text(encoding="ascii").split():
+            if i == url:
+                return False
+        return True
+    else:
+        ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
 
