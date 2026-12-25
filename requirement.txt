@@ -1,2 +1,1 @@
 pip install "flet[all]"
-flet run frontend.py
