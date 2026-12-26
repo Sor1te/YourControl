@@ -1,4 +1,4 @@
-##English version:
+## English version:
 
 Hi, everyone!👋
 
@@ -13,7 +13,7 @@ I hope that my program can be helpful for people with the problem above.
 
 PS: At the moment, the app **supports only Windows**
 
-##Русская версия:
+## Русская версия:
 
 Всем привет!👋
 
